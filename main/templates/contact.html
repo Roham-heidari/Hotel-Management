@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Contact Us | Ana Hotel
+{% endblock %}
+
+{% block content %}
+
+<section class="contact-wrapper">
+    <div class="contact-container">
+
+        <h1 class="contact-title">Contact Us</h1>
+        <p class="contact-subtitle">
+            We are here to help you 24/7
+        </p>
+
+        <div class="contact-grid">
+
+            <!-- Contact Info -->
+            <div class="contact-info">
+                <h3>Hotel Information</h3>
+                <p><strong>Address:</strong> Urmia, Iran</p>
+                <p><strong>Phone:</strong> +98 44 1234 5678</p>
+                <p><strong>Email:</strong> info@anahotel.com</p>
+            </div>
+
+            <!-- Contact Form -->
+            <form class="contact-form" method="POST">
+                {% csrf_token %}
+
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea placeholder="Your Message" rows="5" required></textarea>
+
+                <button type="submit">Send Message</button>
+            </form>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

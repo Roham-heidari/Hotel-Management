@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Profile | Ana
+{% endblock %}
+
+{% block content %}
+
+<section class="profile-wrapper" dir="ltr">
+
+    <div class="profile-card glass">
+
+        <!-- Header -->
+        <div class="profile-header">
+            <div class="profile-avatar">
+                {{ that_user.username|slice:":1"|upper }}
+            </div>
+
+            <div class="profile-main-info">
+                <h2>{{ that_user.first_name }} {{ that_user.last_name }}</h2>
+                <span class="profile-username">@{{ that_user.username }}</span>
+                <p class="profile-email">{{ that_user.email }}</p>
+            </div>
+        </div>
+
+        <div class="profile-divider"></div>
+
+        <!-- Info -->
+        <div class="profile-grid">
+            <div class="profile-item">
+                <span class="label">First Name</span>
+                <span class="value">{{ that_user.first_name }}</span>
+            </div>
+
+            <div class="profile-item">
+                <span class="label">Last Name</span>
+                <span class="value">{{ that_user.last_name }}</span>
+            </div>
+
+            <div class="profile-item">
+                <span class="label">Username</span>
+                <span class="value">{{ that_user.username }}</span>
+            </div>
+
+            <div class="profile-item">
+                <span class="label">Email</span>
+                <span class="value">{{ that_user.email }}</span>
+            </div>
+
+            <div class="profile-item">
+                <span class="label">Create at</span>
+                <span class="value">{{ that_user.date_joined }}</span>
+            </div>
+
+            <div class="profile-item">
+                <span class="label">Last Login</span>
+                <span class="value">{{ that_user.last_login }}</span>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="profile-actions">
+            <a href="#" class="btn ghost">Change Password</a>
+            <a href="/account/logout" class="btn danger">Logout</a>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

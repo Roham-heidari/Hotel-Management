@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | Ana Hotel{% endblock %}
+
+{% block content %}
+<section class="dashboard-section">
+
+    <h1 class="section-title">My Reservations</h1>
+
+    {% if reservation %}
+        <table class="reservations-table">
+            <thead>
+                <tr>
+                    <th>Room</th>
+                    <th>Arrival</th>
+                    <th>Departure</th>
+                    <th>Room Number</th>
+                    <th>Status</th>
+                    <th>Reservation date</th>
+                    <th>Cancle</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for res in reservation %}
+                <tr>
+                    <td>
+                        {% if res.room %}
+                            {{ res.room.type }}
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </td>
+                    <td>{{ res.arrival }}</td>
+                    <td>{{ res.departure }}</td>
+                    <td>{{ res.room.number }}</td>                    
+                    <td>
+                        {% if res.room.is_booked %}
+                            Booked
+                        {% else %}
+                            Pending
+                        {% endif %}
+                    </td>
+                    <td>
+                        {{ res.created_at }}
+                    </td>
+                    <td>
+                        <form method="POST">
+                            {% csrf_token %}
+                            <button class="checkout-btn" type="submit">Cancle</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>You have no reservations yet.</p>
+    {% endif %}
+
+</section>
+{% endblock %}

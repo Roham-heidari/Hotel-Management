@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Reserve Room | Ana Hotel
+{% endblock %}
+
+{% block content %}
+<section class="reserve-section">
+
+    <div class="reserve-card glass">
+
+        <h1 class="reserve-title">Reserve Your Room</h1>
+        <p class="reserve-subtitle">Fill in your details to book your stay</p>
+
+        <!-- Error Message -->
+        {% if error %}
+            <div class="form-error">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <!-- Success Message -->
+        {% if success %}
+            <div class="form-success">
+                {{ success }}
+            </div>
+        {% endif %}
+
+        <form method="POST" class="reserve-form">
+            {% csrf_token %}
+
+            <!-- Room Info -->
+            <div class="form-group">
+                <label>Room Type:</label>
+                <input type="text" value="{{room.type}}" readonly >
+            </div>
+
+            <div class="form-group">
+                <label>Arrival Date:</label>
+                <input type="date" name="arrival"  required>
+            </div>
+
+            <div class="form-group">
+                <label>Departure Date:</label>
+                <input type="date" name="departure" required>
+            </div>
+
+            <div class="form-group">
+                <label>Room Number:</label>
+                <input type="number" value="{{room.number}}" readonly>
+            </div>
+
+            <!-- Personal Info -->
+            <div class="form-group">
+                <label>Salutation:</label>
+                <select name="salutation" required>
+                    <option value="Mr">Mr</option>
+                    <option value="Mrs">Mrs</option>
+                    <option value="Ms">Ms</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>First Name:</label>
+                <input type="text" name="first_name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Last Name:</label>
+                <input type="text" name="last_name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Birth Date:</label>
+                <input type="date" name="birth_date" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email:</label>
+                <input type="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label>Phone:</label>
+                <input type="text" name="phone" required>
+            </div>
+
+            <div class="form-group">
+                <label>National ID:</label>
+                <input type="text" name="national_id" required>
+            </div>
+
+
+            <button type="submit" class="reserve-btn">Confirm Reservation</button>
+        </form>
+
+    </div>
+
+</section>
+{% endblock %}

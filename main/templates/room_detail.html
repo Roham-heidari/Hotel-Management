@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ room.type }} | Ana Hotel{% endblock %}
+
+{% block content %}
+<section class="room-detail-section">
+
+    <div class="room-detail-card">
+        <img src="{{ room.picture.url }}" alt="{{ room.type }}" class="room-detail-img">
+        <div class="room-detail-info">
+            <h1>{{ room.type }}</h1>
+            <p>{{ room.description }}</p>
+            <ul>
+                <li>Room Number: {{ room.number }}</li>
+                <li>Area: {{ room.area_by_meter }} m²</li>
+                <li>Price: ${{ room.price }}</li>
+            </ul>
+            <a href="{% url 'reservation' room.slug %}" class="room-detail-btn">Reserve Now</a>
+    </div>
+    </div>
+
+</section>
+{% endblock %}  

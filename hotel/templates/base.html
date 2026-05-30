@@ -1,0 +1,90 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Ana Hotel{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+    <!-- Header -->
+<header class="header">
+    <div class="container header-content">
+        <a href="/" class="logo">Ana Hotel</a>
+
+        <nav class="nav">
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+            <a href="/rooms">Rooms</a>
+
+            <!-- Services Dropdown -->
+            <div class="dropdown">
+                <span class="dropdown-toggle">Services ▾</span>
+                <div class="dropdown-menu">
+                    <a href="{% url 'food' %}">Food</a>
+                    <a href="{% url 'cinema' %}">Cinema</a>
+                    <a href="{% url 'pool' %}">Pool</a>
+                    <a href="{% url 'gym' %}">Gym</a>
+                    <a href="{% url 'game_room' %}">Game Room</a>
+
+
+
+                </div>
+            </div>
+        {% if user.is_authenticated %}
+            <a href="/account/profile">Profile</a>
+            <a href="/dashboard">Dashboard</a>
+        {% else %}
+            <a href="/account/login">Login</a>
+            <a href="/account/register">Register</a>
+        {% endif %}
+        </nav>
+    </div>
+</header>
+
+
+    <!-- Main -->
+    <main class="container main">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+<footer class="footer">
+    <div class="container footer-content">
+
+        <div class="footer-section">
+            <h3>Ana Hotel</h3>
+            <p>
+                Ana Hotel Urmia offers luxury accommodation, modern rooms,
+                and premium services for an unforgettable stay.
+            </p>
+        </div>
+
+        <div class="footer-section">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/rooms">Rooms</a></li>
+                <li><a href="/contact">Contact</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h4>Contact</h4>
+            <p>📍 Urmia, Iran</p>
+            <p>📞 +98 44 1234 5678</p>
+            <p>✉️ info@anahotel.com</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2025 Ana Hotel Urmia. All Rights Reserved.</p>
+    </div>
+</footer>
+
+    <script src="{% static 'bootstrap.bundle.js' %}"></script>
+</body>
+</html>

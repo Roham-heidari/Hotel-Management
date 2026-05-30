@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Food Menu | Ana Hotel{% endblock %}
+
+{% block content %}
+<section class="menu-section">
+    <h1 class="menu-title">Our Delicious Menu</h1>
+
+    <div class="menu-grid">
+        {% for food in food %}
+        <div class="food-card">
+            <div class="food-image">
+                <img src="{{ food.image.url }}" alt="{{ food.type }}">
+            </div>
+
+            <div class="food-info">
+                <h3>{{ food.type }}</h3>
+                <p class="food-desc">{{ food.description }}</p>
+                <span class="food-price">{{ food.price }} $</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
