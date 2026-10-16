@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}Room Service Checkout | Ana Hotel{% endblock %}
+
+{% block content %}
+<section class="checkout-section">
+    <div class="checkout-header">
+        <h1>Room Service Checkout</h1>
+        <p style="color:#cbd5e1; text-align:center; margin-top:8px;">
+            Order will be delivered to your room
+        </p>
+    </div>
+
+    <div class="checkout-content">
+
+        <!-- خلاصه سفارش -->
+        <div class="order-summary">
+            <h2>Order Summary</h2>
+            <ul>
+                {% for item in cart_items %}
+                <li>
+                    {{ item.food.name }} × {{ item.quantity }}
+                    <span>${{ item.total_price }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+            <h3>Total: ${{ total_price }}</h3>
+        </div>
+
+        <!-- اطلاعات مهمان / اتاق -->
+        <div class="checkout-form">
+            <h2>Guest & Room Info</h2>
+
+            {% if reservation %}
+            <div class="guest-info-box" style="background:#f8f9fa; border-radius:12px; padding:18px; margin-bottom:22px; border-left:4px solid #d4af37;">
+                <p style="margin:8px 0; color:#333;">
+                    <strong>Guest:</strong>
+                    {{ reservation.salutation }} {{ reservation.first_name }} {{ reservation.last_name }}
+                </p>
+                <p style="margin:8px 0; color:#333;">
+                    <strong>Room:</strong>
+                    {{ reservation.room.type }} — No. {{ reservation.room.number }}
+                </p>
+                <p style="margin:8px 0; color:#333;">
+                    <strong>Stay:</strong>
+                    {{ reservation.arrival }} → {{ reservation.departure }}
+                </p>
+                <p style="margin:8px 0; color:#333;">
+                    <strong>Phone:</strong>
+                    {{ reservation.phone }}
+                </p>
+                <p style="margin:8px 0; color:#333;">
+                    <strong>Email:</strong>
+                    {{ reservation.email }}
+                </p>
+            </div>
+
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="reservation_id" value="{{ reservation.id }}">
+                <input type="hidden" name="delivery_address" value="Room {{ reservation.room.number }}">
+                <input type="hidden" name="phone" value="{{ reservation.phone }}">
+
+                <div class="form-group">
+                    <label for="delivery_time">Delivery Time *</label>
+                    <input
+                        type="time"
+                        name="delivery_time"
+                        id="delivery_time"
+                        required
+                        style="width:100%; padding:12px 14px; border:1px solid #ccc; border-radius:10px; font-size:15px;"
+                    >
+                    <small style="color:#777; display:block; margin-top:6px;">
+                        Choose the time you want your food delivered to the room.
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Notes (optional)</label>
+                    <textarea name="notes" id="notes" rows="2"
+                              placeholder="e.g. less salt, extra sauce..."></textarea>
+                </div>
+
+                <button type="submit" class="place-order-btn">Place Order & Pay</button>
+                <a href="{% url 'cart' %}" class="back-btn">Back to Cart</a>
+            </form>
+
+            {% else %}
+            <div style="background:#fff3cd; color:#856404; padding:16px; border-radius:10px; margin-bottom:20px;">
+                <p style="margin:0;">You don't have an active reservation.</p>
+                <p style="margin:8px 0 0;">Please use normal checkout or reserve a room first.</p>
+            </div>
+            <a href="{% url 'checkout' %}" class="place-order-btn" style="display:inline-block; text-align:center; text-decoration:none;">
+                Go to Normal Checkout
+            </a>
+            <a href="{% url 'cart' %}" class="back-btn">Back to Cart</a>
+            {% endif %}
+        </div>
+
+    </div>
+</section>
+{% endblock %}

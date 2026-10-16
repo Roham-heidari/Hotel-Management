@@ -24,13 +24,19 @@ Contact Us | Ana Hotel
                 <p><strong>Email:</strong> info@anahotel.com</p>
             </div>
 
+        {% if success %}
+            <div class="form-success">
+                {{ success }}
+            </div>
+        {% endif %}
+
             <!-- Contact Form -->
             <form class="contact-form" method="POST">
                 {% csrf_token %}
 
-                <input type="text" placeholder="Your Name" required>
-                <input type="email" placeholder="Your Email" required>
-                <textarea placeholder="Your Message" rows="5" required></textarea>
+                <input type="text" name="first_name" placeholder="Your Name" required>
+                <input type="email" name="email" placeholder="Your Email" required>
+                <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
 
                 <button type="submit">Send Message</button>
             </form>

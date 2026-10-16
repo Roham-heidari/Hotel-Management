@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}
+Restaurant | Ana Hotel
+{% endblock %}
+
+{% block content %}
+
+<section class="menu-section">
+
+    <div class="menu-header">
+        <h1>Restaurant Menu</h1>
+        <p>Fresh ingredients, unforgettable taste.</p>
+    </div>
+
+    <div class="menu-categories">
+        <a href="{% url 'restaurant' %}" class="{% if not selected_category %}active{% endif %}">All</a>
+        <a href="?category=breakfast" class="{% if selected_category == 'breakfast' %}active{% endif %}">Breakfast</a>
+        <a href="?category=appetizer" class="{% if selected_category == 'appetizer' %}active{% endif %}">Appetizer</a>
+        <a href="?category=main_course" class="{% if selected_category == 'main_course' %}active{% endif %}">Main Course</a>
+        <a href="?category=drink" class="{% if selected_category == 'drink' %}active{% endif %}">Drinks</a>
+        <a href="?category=dessert" class="{% if selected_category == 'dessert' %}active{% endif %}">Desserts</a>
+    </div>
+
+    <div class="food-grid">
+        {% for food in foods %}
+        <div class="food-card">
+            <div class="food-image">
+                {% if food.image %}
+                    <img src="{{ food.image.url }}" alt="{{ food.name }}">
+                {% else %}
+                    <div class="no-image">No Image</div>
+                {% endif %}
+            </div>
+
+            <div class="food-content">
+                <span class="food-category">
+                    {{ food.get_category_display }}
+                </span>
+
+                <h3>{{ food.name }}</h3>
+
+                <p>{{ food.description|truncatewords:20 }}</p>
+
+                <div class="food-footer">
+                    <span class="food-price">${{ food.price }}</span>
+
+                    {% if user.is_authenticated %}
+                    <form method="post" action="{% url 'update-cart' %}" style="display:inline;">
+                        {% csrf_token %}
+                        <input type="hidden" name="food_id" value="{{ food.id }}">
+                        <input type="hidden" name="action" value="add">
+                        <input type="hidden" name="next" value="{{ request.path }}">
+                        <button type="submit" class="add-btn">Add to Cart</button>
+                    </form>
+                    {% else %}
+                    <a href="{% url 'login' %}" class="add-btn">Login to Order</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p class="no-foods">No foods available in this category.</p>
+        {% endfor %}
+    </div>
+
+</section>
+
+{% endblock %}

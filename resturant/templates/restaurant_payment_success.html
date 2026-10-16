@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Payment Successful | Ana Hotel{% endblock %}
+
+{% block content %}
+<section class="success-section">
+    <div class="success-box">
+        <h1>✅ Payment Successful!</h1>
+        <p>Thank you for your order.</p>
+
+        <div class="order-details">
+            <h3>Order #{{ order.id }}</h3>
+            <p><strong>Total:</strong> ${{ order.total_price }}</p>
+            <p><strong>Status:</strong> {{ order.get_status_display }}</p>
+            <p><strong>Delivery Address:</strong> {{ order.delivery_address }}</p>
+            <p><strong>Phone:</strong> {{ order.phone }}</p>
+
+            {% if order.payment %}
+            <p><strong>Payment Method:</strong> {{ order.payment.get_payment_method_display }}</p>
+            <p><strong>Payment Status:</strong> {{ order.payment.get_status_display }}</p>
+            {% endif %}
+        </div>
+
+        <div class="success-actions">
+            <a href="{% url 'orders' %}" class="btn">View My Orders</a>
+            <a href="{% url 'restaurant' %}" class="btn secondary">Back to Menu</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

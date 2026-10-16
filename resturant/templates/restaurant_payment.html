@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Payment | Ana Hotel{% endblock %}
+
+{% block content %}
+<section class="payment-section">
+    <div class="payment-header">
+        <h1>Payment</h1>
+        <p>Order #{{ order.id }}</p>
+    </div>
+
+    <div class="payment-content">
+        <div class="order-info">
+            <h3>Order Total: ${{ order.total_price }}</h3>
+            <p><strong>Address:</strong> {{ order.delivery_address }}</p>
+            <p><strong>Phone:</strong> {{ order.phone }}</p>
+            {% if order.notes %}
+            <p><strong>Notes:</strong> {{ order.notes }}</p>
+            {% endif %}
+            <p style="margin-top:12px; color:#c89b3c; font-weight:600;">
+                💰 Wallet Balance: ${{ wallet_balance }}
+            </p>
+        </div>
+
+        <div class="payment-form">
+            <h2>Select Payment Method</h2>
+            <form method="post">
+                {% csrf_token %}
+                <div class="payment-methods">
+                    <label class="payment-option">
+                        <input type="radio" name="payment_method" value="cash" checked>
+                        <span>Cash on Delivery</span>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="payment_method" value="card">
+                        <span>Credit / Debit Card</span>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="payment_method" value="wallet"
+                            {% if wallet_balance < order.total_price %}disabled{% endif %}>
+                        <span>Wallet
+                            {% if wallet_balance < order.total_price %}
+                            <small>(Insufficient balance)</small>
+                            {% endif %}
+                        </span>
+                    </label>
+                </div>
+
+                <button type="submit" class="pay-btn">Confirm Payment</button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

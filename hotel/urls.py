@@ -26,4 +26,5 @@ urlpatterns = [
     path('', include('main.urls')),
     path('account/', include('account.urls')),
     path('main/', include('main.urls')),
+    path('resturant/', include('resturant.urls')),
 ] + static(settings.MEDIA_URL, document_root = settings.MEDIA_ROOT)

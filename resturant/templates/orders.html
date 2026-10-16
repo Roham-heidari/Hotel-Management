@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}My Orders | Ana Hotel{% endblock %}
+
+{% block content %}
+<section class="orders-section">
+    <div class="orders-header">
+        <h1>My Orders</h1>
+    </div>
+
+    {% if orders %}
+    <div class="orders-list">
+        {% for order in orders %}
+        <div class="order-card">
+            <div class="order-header">
+                <h3>Order #{{ order.id }}</h3>
+                <span class="status status-{{ order.status }}">{{ order.get_status_display }}</span>
+            </div>
+
+            <div class="order-meta">
+                <p><strong>Date:</strong> {{ order.created_at|date:"Y-m-d H:i" }}</p>
+                <p><strong>Total:</strong> ${{ order.total_price }}</p>
+                <p><strong>Phone:</strong> {{ order.phone }}</p>
+                <p><strong>Address:</strong> {{ order.delivery_address }}</p>
+                {% if order.payment %}
+                <p><strong>Payment:</strong> {{ order.payment.get_payment_method_display }} ({{ order.payment.get_status_display }})</p>
+                {% endif %}
+            </div>
+
+            <div class="order-items">
+                <h4>Items:</h4>
+                <ul>
+                    {% for item in order.items.all %}
+                    <li>{{ item.food.name }} × {{ item.quantity }} — ${{ item.total_price }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="no-orders">
+        <p>You have no orders yet.</p>
+        <a href="{% url 'restaurant' %}" class="btn">Browse Menu</a>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

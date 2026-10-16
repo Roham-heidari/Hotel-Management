@@ -1,62 +1,189 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
 
-{% block title %}Dashboard | Ana Hotel{% endblock %}
+{% block title %}
+Dashboard | Ana Hotel
+{% endblock %}
 
 {% block content %}
+
 <section class="dashboard-section">
 
-    <h1 class="section-title">My Reservations</h1>
+    <div class="dashboard-header">
+        <h1>Welcome, {{ request.user.first_name }}</h1>
+        <p>Manage your reservations and payments.</p>
+    </div>
 
-    {% if reservation %}
-        <table class="reservations-table">
-            <thead>
-                <tr>
-                    <th>Room</th>
-                    <th>Arrival</th>
-                    <th>Departure</th>
-                    <th>Room Number</th>
-                    <th>Status</th>
-                    <th>Reservation date</th>
-                    <th>Cancle</th>
-                </tr>
-            </thead>
 
-            <tbody>
-                {% for res in reservation %}
-                <tr>
-                    <td>
-                        {% if res.room %}
-                            {{ res.room.type }}
-                        {% else %}
-                            N/A
-                        {% endif %}
-                    </td>
-                    <td>{{ res.arrival }}</td>
-                    <td>{{ res.departure }}</td>
-                    <td>{{ res.room.number }}</td>                    
-                    <td>
-                        {% if res.room.is_booked %}
-                            Booked
-                        {% else %}
+
+    <!-- Active Reservations -->
+
+    <h2 class="section-title">
+        Active Reservations
+    </h2>
+
+    {% if active_reservations %}
+
+    <table class="reservations-table">
+
+        <thead>
+
+            <tr>
+
+                <th>Room</th>
+                <th>Arrival</th>
+                <th>Departure</th>
+                <th>Room No.</th>
+                <th>Payment</th>
+                <th>Reservation Date</th>
+                <th>Action</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for res in active_reservations %}
+
+            <tr>
+
+                <td>{{ res.room.type }}</td>
+
+                <td>{{ res.arrival }}</td>
+
+                <td>{{ res.departure }}</td>
+
+                <td>{{ res.room.number }}</td>
+
+                <td>
+
+                    {% if res.is_paid %}
+
+                        <span class="status-paid">
+                            Paid
+                        </span>
+
+                    {% else %}
+
+                        <span class="status-pending">
                             Pending
-                        {% endif %}
-                    </td>
-                    <td>
-                        {{ res.created_at }}
-                    </td>
-                    <td>
-                        <form method="POST">
-                            {% csrf_token %}
-                            <button class="checkout-btn" type="submit">Cancle</button>
-                        </form>
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+                <td>{{ res.created_at|date:"M d, Y" }}</td>
+
+                <td>
+
+                    {% if not res.is_paid %}
+
+                        <a
+                            href="{% url 'payment' res.id %}"
+                            class="checkout-btn">
+
+                            Pay
+
+                        </a>
+
+                    {% endif %}
+
+                    <form
+                        method="POST"
+                        action="{% url 'cancel_reservation' res.id %}"
+                        style="margin-top:10px;">
+
+                        {% csrf_token %}
+
+                        <button
+                            type="submit"
+                            class="checkout-btn">
+
+                            Cancel
+
+                        </button>
+
+                    </form>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
     {% else %}
-        <p>You have no reservations yet.</p>
+
+        <p>No active reservations.</p>
+
     {% endif %}
 
+
+    <!-- Cancelled Reservations -->
+
+    <h2
+        class="section-title"
+        style="margin-top:50px;">
+
+        Cancelled Reservations
+
+    </h2>
+
+    {% if canceled_reservations %}
+
+    <table class="reservations-table">
+
+        <thead>
+
+            <tr>
+
+                <th>Room</th>
+
+                <th>Arrival</th>
+
+                <th>Departure</th>
+
+                <th>Reservation Date</th>
+
+                <th>Cancelled Date</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for res in canceled_reservations %}
+
+            <tr>
+
+                <td>{{ res.room.type }}</td>
+
+                <td>{{ res.arrival }}</td>
+
+                <td>{{ res.departure }}</td>
+
+                <td>{{ res.created_at|date:"M d, Y" }}</td>
+
+                <td>{{ res.canceled_date|date:"M d, Y H:i" }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    {% else %}
+
+        <p>No cancelled reservations.</p>
+
+    {% endif %}
 </section>
+
 {% endblock %}

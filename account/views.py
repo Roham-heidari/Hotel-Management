@@ -1,7 +1,10 @@
-from django.contrib.auth.models import User
+from .models import User, UserProfile
+from django.contrib.auth.models import Group
+from main.models import Reservation, Room, ContactUs
 from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login, logout
 import re
+import requests
 
 
 # -----------------------------
@@ -10,6 +13,18 @@ import re
 def is_valid_email(email):
     pattern = r'^[\w\.-]+@[\w\.-]+\.\w+$'
     return re.match(pattern, email) is not None
+
+#------------------------------
+# National ID Validator
+#------------------------------
+# def validate_national_id(national_id_x):
+#     sabt_url = 'http://127.0.0.1:8000/api/person?format=json'
+#     response = requests.get(sabt_url)
+#     data = response.json()   # list of persons in dict type
+#     for person in data:        # each person in data is one dictionary
+#         if person.get('national_id') == str(national_id_x):
+#             return True
+#     return False
 
 
 # -----------------------------
@@ -37,6 +52,9 @@ def register_view(request):
         p_2 = request.POST.get("password_2")
         email = request.POST.get("email")
         username = request.POST.get("username")
+        phone = request.POST.get("phone")
+        national_id = request.POST.get("national_id")
+        birthday = request.POST.get("birthday")
 
         form = [
     name.strip(),        
@@ -44,7 +62,10 @@ def register_view(request):
     p_1.strip(),         
     p_2.strip(),         
     email.strip(),       
-    username.strip()     
+    username.strip(),
+    phone.strip(),
+    national_id.strip(),
+    birthday.strip()
 ]
 
 
@@ -67,6 +88,12 @@ def register_view(request):
             return render(request, "register.html", {"error": "You Did not fill out the Email!"})
         if form[5] == "" :
             return render(request, "register.html", {"error": "You Did not fill out the Username!"})
+        if form[6] == "" :
+            return render(request, "register.html", {"error": "You Did not fill out the Phone!"})
+        if form[7] == "" :
+            return render(request, "register.html", {"error": "You Did not fill out the National ID!"})
+        if form[8] == "" :
+            return render(request, "register.html", {"error": "You Did not fill out the Birthday!"})
 
 
         # --- PASSWORD MATCH ---
@@ -75,7 +102,7 @@ def register_view(request):
 
         # --- EMAIL VALIDATION ---
         if not is_valid_email(email):
-            return render(request, "register.html", {"error": "Two passwords do not match!"})
+            return render(request, "register.html", {"error": "Email is not valid!"})
 
         # --- PASSWORD VALIDATION ---
         if not is_strong_password(p_1):
@@ -83,10 +110,16 @@ def register_view(request):
                 "error": "Password must contain at least 8 chars, a number and a lowercase!"
             })
 
+        # if not validate_national_id(national_id):
+        #     return render(request, "register.html", {
+        #                     "error": "Sorry Your National ID is not Valid!"
+        #                 })
+
         # --- CHECK USERNAME ---
         try:
-            User.objects.get(username=username)
-            return render(request, "register.html", {"error": "This username is already selected!"})
+            User.objects.get(email=request.POST.get("email"),
+                             phone=request.POST.get("phone"),)
+            return render(request, "register.html", {"error": "This email or phone number is already selected!"})
 
         except User.DoesNotExist:
             # --- CREATE THE USER ---
@@ -95,8 +128,14 @@ def register_view(request):
                 last_name=request.POST.get('last_name'),
                 email=email,
                 username=username,
-                password=p_1
+                password=p_1,
+                national_id=national_id,
+                phone=phone,
+                birthday=birthday
             )
+
+            cus_group = Group.objects.get(name='Customer')
+            new_user.groups.add(cus_group)
 
             return redirect('login')
 
@@ -110,7 +149,7 @@ def register_view(request):
 def login_view(request):
 
     if request.method == 'POST':
-        the_user = authenticate(username=request.POST['username'], 
+        the_user = authenticate(email=request.POST['email'], 
                                 password=request.POST['password'])
         if the_user is not None:
             login(request, the_user)
@@ -120,7 +159,7 @@ def login_view(request):
             #   add .user (the_user) to the request  >>>  request.user.email
             return redirect('profile')
         else:
-            return render(request, 'login.html', {'error': 'The Username Or Password Not Found'})
+            return render(request, 'login.html', {'error': 'The Email Or Password Not Found'})
     else:
         return render(request, 'login.html')
 
@@ -136,6 +175,44 @@ def logout_view(request):
 # PROFILE VIEW
 # -----------------------------
 def profile_view(request):
-    that_user = request.user
-    return render(request, "profile.html", {"that_user": that_user})
 
+    if request.user.groups.filter(name="Customer").exists():
+        try:
+            new_profile = UserProfile.objects.get(user=request.user)
+            return render(request, "Cprofile.html", {
+            "that_user": request.user,
+            'new_profile':new_profile
+        })
+        except UserProfile.DoesNotExist:
+            return render(request, 'cprofile.html', {'that_user':request.user})
+
+    elif request.user.groups.filter(name="Manager").exists():
+
+        context = {
+            "that_user": request.user,
+            "total_rooms": Room.objects.count(),
+            "available_rooms": Room.objects.filter(is_booked=False).count(),
+            "total_reservations": Reservation.objects.count(),
+            "active_reservations": Reservation.objects.filter(is_canceled=False).count(),
+            "cancelled_reservations": Reservation.objects.filter(is_canceled=True).count(),
+            "total_customers": User.objects.filter(groups__name="Customer").count(),
+            "contacts": ContactUs.objects.all().order_by("-created_at"),
+        }
+
+        return render(request, "Mprofile.html", context)
+
+    return redirect("home")
+
+
+def add_user_profile_view(request):
+    if request.method == "POST":
+        UserProfile.objects.update_or_create(
+            user=request.user,
+            defaults={
+                "image": request.FILES.get("image"),
+                "address": request.POST.get("address"),
+            }
+        )
+        return redirect("profile")
+
+    return render(request, "add_user_profile.html")

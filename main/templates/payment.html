@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Payment | Ana Hotel{% endblock %}
+
+{% block content %}
+<section class="payment-container">
+    <div class="payment-card">
+        <h1>Payment</h1>
+
+        <div class="payment-info">
+            <p><strong>Room</strong> <span>{{ reservation.room.type }}</span></p>
+            <p><strong>Room Number</strong> <span>{{ reservation.room.number }}</span></p>
+            <p><strong>Arrival</strong> <span>{{ reservation.arrival }}</span></p>
+            <p><strong>Departure</strong> <span>{{ reservation.departure }}</span></p>
+            <p><strong>Price / Night</strong> <span>${{ reservation.room.price }}</span></p>
+            <p><strong>Nights</strong> <span>{{ nights }}</span></p>
+        </div>
+
+        <div class="payment-total">
+            <span>Total</span>
+            <span>${{ total_price }}</span>
+        </div>
+
+        <p style="text-align:center; margin:15px 0; color:#c89b3c; font-weight:600;">
+            💰 Wallet Balance: ${{ wallet_balance }}
+        </p>
+
+        <form method="POST" action="{% url 'reservation-payment-success' reservation.id %}">
+            {% csrf_token %}
+
+            <div class="payment-method">
+                <h3>Select Payment Method</h3>
+
+                <label>
+                    <input type="radio" name="payment_method" value="card" checked>
+                    Credit / Debit Card
+                </label>
+
+                <label>
+                    <input type="radio" name="payment_method" value="cash">
+                    Cash
+                </label>
+
+                <label>
+                    <input type="radio" name="payment_method" value="wallet"
+                        {% if wallet_balance < total_price %}disabled{% endif %}>
+                    Wallet
+                    {% if wallet_balance < total_price %}
+                        <small style="color:#c0392b;">(Insufficient balance)</small>
+                    {% endif %}
+                </label>
+            </div>
+
+            <button type="submit" class="payment-btn">Pay Now</button>
+        </form>
+    </div>
+</section>
+{% endblock %}
