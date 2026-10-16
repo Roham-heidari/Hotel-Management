@@ -1,32 +1,77 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
   <component name="ChangeListManager">
-    <list default="true" id="03d1d7ab-5610-4a52-8049-c036969cc0ae" name="Changes" comment="" />
+    <list default="true" id="03d1d7ab-5610-4a52-8049-c036969cc0ae" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/account/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/account/admin.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/account/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/account/models.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/account/templates/login.html" beforeDir="false" afterPath="$PROJECT_DIR$/account/templates/login.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/account/templates/profile.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/account/templates/register.html" beforeDir="false" afterPath="$PROJECT_DIR$/account/templates/register.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/account/tests.py" beforeDir="false" afterPath="$PROJECT_DIR$/account/tests.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/account/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/account/urls.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/account/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/account/views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/db.sqlite3" beforeDir="false" afterPath="$PROJECT_DIR$/db.sqlite3" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/hotel/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/hotel/settings.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/hotel/templates/base.html" beforeDir="false" afterPath="$PROJECT_DIR$/hotel/templates/base.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/hotel/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/hotel/urls.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/main/admin.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/main/models.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main/templates/cinema.html" beforeDir="false" afterPath="$PROJECT_DIR$/main/templates/cinema.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main/templates/contact.html" beforeDir="false" afterPath="$PROJECT_DIR$/main/templates/contact.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main/templates/dashboard.html" beforeDir="false" afterPath="$PROJECT_DIR$/main/templates/dashboard.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main/templates/game_zone.html" beforeDir="false" afterPath="$PROJECT_DIR$/main/templates/game_zone.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main/templates/gym.html" beforeDir="false" afterPath="$PROJECT_DIR$/main/templates/gym.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main/templates/pool.html" beforeDir="false" afterPath="$PROJECT_DIR$/main/templates/pool.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main/tests.py" beforeDir="false" afterPath="$PROJECT_DIR$/main/tests.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/main/urls.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/main/views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/image/how-boutique-hotels-courting-gamers.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/image/images (1).jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/image/images.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/image/photo_2026-01-23_00-14-25.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/style.css" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 3
-}]]></component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 3
+}</component>
   <component name="ProjectId" id="3DBNdMTnFIUIGSgKt9GrNqKvxKQ" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.OpenDjangoStructureViewOnStart": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "ai.playground.ignore.import.keys.banner.in.settings": "true",
-    "last_opened_file_path": "D:/web_1/hotel_project",
-    "nodejs_package_manager_path": "npm",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Django Server.hotel_project.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.OpenDjangoStructureViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;ai.playground.ignore.import.keys.banner.in.settings&quot;: &quot;true&quot;,
+    &quot;django.template.preview.state&quot;: &quot;SHOW_EDITOR_AND_PREVIEW&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;last_opened_file_path&quot;: &quot;D:/web/hotel_project&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager">
     <configuration name="hotel_project" type="Python.DjangoServer" factoryName="Django server">
       <module name="hotel_project" />
@@ -35,6 +80,7 @@
       <option name="PARENT_ENVS" value="true" />
       <envs>
         <env name="PYTHONUNBUFFERED" value="1" />
+        <env name="DJANGO_SETTINGS_MODULE" value="hotel.settings" />
       </envs>
       <option name="SDK_HOME" value="" />
       <option name="WORKING_DIRECTORY" value="" />
@@ -70,6 +116,22 @@
       <option name="presentableId" value="Default" />
       <updated>1777751588927</updated>
       <workItem from="1777751590218" duration="245000" />
+      <workItem from="1781814116235" duration="451000" />
+      <workItem from="1782137434648" duration="20000" />
+      <workItem from="1782145097652" duration="839000" />
+      <workItem from="1783022402596" duration="8000" />
+      <workItem from="1783355041415" duration="1122000" />
+      <workItem from="1783428715885" duration="1080000" />
+      <workItem from="1783453194389" duration="3000" />
+      <workItem from="1784038131577" duration="9000" />
+      <workItem from="1784113480515" duration="4000" />
+      <workItem from="1784629796224" duration="1923000" />
+      <workItem from="1784849817987" duration="827000" />
+      <workItem from="1784852404563" duration="750000" />
+      <workItem from="1785014490540" duration="1573000" />
+      <workItem from="1785439170655" duration="1360000" />
+      <workItem from="1785801366811" duration="638000" />
+      <workItem from="1790848433213" duration="79000" />
     </task>
     <servers />
   </component>
